@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHCORE | Boutique Tech</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- SDK Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script>
+        // CONFIGURATION FIREBASE MTE3EK
+        const firebaseConfig = {
+            apiKey: "AIzaSyCDhhb_phIdetXIbfBpHDxh9wSNgGvb7JM",
+            authDomain: "techcore-8caca.firebaseapp.com",
+            projectId: "techcore-8caca",
+            storageBucket: "techcore-8caca.firebasestorage.app",
+            messagingSenderId: "330846948877",
+            appId: "1:330846948877:web:3ea8286182e57c35208f44"
+        };
+        firebase.initializeApp(firebaseConfig);
+    </script>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TECH<span>CORE</span></div>
+        <div class="nav-actions" style="display: flex; align-items: center; gap: 15px;">
+            <!-- Bouton Contact -->
+            <a href="https://wa.me/216XXXXXXXX" target="_blank" class="contact-btn" title="Contactez-nous">
+                <span class="contact-icon">💬</span>
+                <span class="contact-text">Contact</span>
+            </a>
+
+            <!-- Panier -->
+            <div onclick="toggleCart()" style="cursor:pointer; position:relative; padding:10px;">
+                <span style="font-size:1.4rem;">🛒</span>
+                <span id="cart-count" style="background:var(--accent); color:black; border-radius:50%; padding:2px 7px; font-size:11px; position:absolute; top:0; right:0; font-weight:bold;">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <h3>Categories</h3>
+            <button class="filter-btn active" data-cat="all">All Inventory</button>
+            <button class="filter-btn" data-cat="Smartphone">Smartphones</button>
+            <button class="filter-btn" data-cat="Ordinateur">Ordinateurs</button>
+            <button class="filter-btn" data-cat="Accessoire">Accessoires</button>
+        </aside>
+
+        <main class="main-content">
+            <!-- Barre de recherche moderne -->
+            <div class="search-container">
+                <input type="text" id="search-bar" placeholder="Rechercher un smartphone, un ordinateur...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="product-grid" id="product-list"></div>
+        </main>
+    </div>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <span onclick="toggleCart()" class="close-modal" style="right:20px; top:15px;">&times;</span>
+        <h2 style="margin-top:20px;">Mon Panier</h2>
+        <div id="cartItems" style="margin-top:30px; max-height:60vh; overflow-y:auto;"></div>
+        <div style="margin-top:20px; border-top:1px solid var(--glass); padding-top:15px; font-weight:bold;">
+            Total: <span id="totalPrice" style="color:var(--accent)">0</span> DT
+        </div>
+        <button class="btn-buy" style="margin-top:20px;" onclick="openCheckout()">Passer la Commande</button>
+    </div>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-grid">
+                <img src="" id="modalImg">
+                <div class="modal-info">
+                    <h2 id="modalTitle"></h2>
+                    <p id="modalPrice" style="color:var(--accent); font-size:1.6rem; font-weight:800; margin:10px 0;"></p>
+                    <div style="background:var(--glass); padding:15px; border-radius:12px; margin-bottom:20px;">
+                        <p id="modalDesc" style="color:var(--text-p); font-size:0.9rem;"></p>
+                    </div>
+                    <button class="btn-buy" id="addToCartBtn">ADD TO CART</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content" style="max-width:500px; min-height:auto;">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2>Checkout</h2>
+            <form id="checkoutForm" style="display:flex; flex-direction:column; gap:15px; margin-top:20px;">
+                <input type="text" id="cName" placeholder="Nom Complet" required style="padding:14px; border-radius:10px; background:var(--bg-main); border:1px solid var(--glass); color:white;">
+                <input type="tel" id="cPhone" placeholder="Téléphone" required style="padding:14px; border-radius:10px; background:var(--bg-main); border:1px solid var(--glass); color:white;">
+                <textarea id="cAddress" placeholder="Adresse de livraison" required style="padding:14px; border-radius:10px; background:var(--bg-main); border:1px solid var(--glass); color:white; height:100px;"></textarea>
+                <button type="submit" class="btn-buy">CONFIRMER L'ACHAT</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
